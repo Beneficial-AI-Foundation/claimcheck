@@ -2,8 +2,9 @@
  * Language presets for prompt framing. The `dafny` preset reproduces the
  * original wording byte-for-byte (so existing domains and the benchmark are
  * unaffected); any `lemma<suffix>` key (e.g. `lemmascript`, `lemmaswift`)
- * synthesizes `Lemma<Suffix>` contract framing automatically. The fenced block
- * is Dafny-style spec syntax in every case, so `fence` stays `dafny`.
+ * synthesizes `Lemma<Suffix>` contract framing automatically, with Dafny-style
+ * spec syntax (`fence: 'dafny'`). The `lean` preset reads Lean 4 theorems
+ * (`fence: 'lean'`).
  *
  * `kind` distinguishes what is being read: Dafny lemmas carry a proof body, so
  * "code"; a Lemma* contract's meaning lives entirely in its requires/ensures,
@@ -12,7 +13,20 @@
  */
 const LANGS = {
   dafny: { name: 'Dafny', item: 'lemma', items: 'lemmas', itemCap: 'Lemma', kind: 'code', fence: 'dafny' },
+  // Lean 4 theorems (see `claimcheck lean`). Same prompt structure, Lean wording:
+  // hypotheses/conclusion instead of requires/ensures, theorem instead of lemma.
+  // Each artifact may start with context definitions extracted by src/lean/closure.js.
+  lean: {
+    name: 'Lean 4', item: 'theorem', items: 'theorems', itemCap: 'Theorem', kind: 'statement', fence: 'lean',
+    heading: 'Theorems',
+    pre: 'hypotheses (the binders and assumptions before the colon that starts the statement, and the premises of the outermost chain of `→` in the statement)',
+    post: 'conclusion (the proposition that remains after the hypotheses)',
+    preShort: 'hypotheses', postShort: 'conclusion', lemmaWord: 'theorem',
+    note: '\n- Each block may start with context definitions (comments and docstrings are stripped; the theorem itself is shown without its proof). Use them to say concretely what the statement means; for functions whose definitions are not shown, describe them only by name and signature and do not assume behaviour beyond that.'
+      + '\n- Pay attention to quantifiers (∀ vs ∃), direction of inequalities and iff vs implication, and to which side of an ∧/∨ each clause sits.',
+  },
 };
+
 function langOf(key) {
   if (!key) return LANGS.dafny;
   if (LANGS[key]) return LANGS[key];
@@ -43,7 +57,7 @@ export function INFORMALIZE_PROMPT(domain, lemmas, langKey) {
 
   return `You are reading ${L.name} verification ${L.items} from the "${domain}" domain and translating them to plain English.
 
-## Lemmas
+## ${L.heading ?? 'Lemmas'}
 
 ${lemmaList}
 
@@ -52,14 +66,14 @@ ${lemmaList}
 For each ${L.item}, produce a faithful English description of what the ${L.name} ${L.kind} actually says. Be LITERAL — describe what the ${L.kind} guarantees, not what you think the author intended.
 
 Specifically:
-- State the preconditions (requires) and postconditions (ensures) separately
+- State the preconditions (${L.pre ?? 'requires'}) and postconditions (${L.post ?? 'ensures'}) separately
 - Describe the scope: does it apply to a single state, a transition, all reachable states, etc.?
 - Rate the strength of the claim:
-  - "trivial" if the ensures clause restates the requires clause, is a tautology (always true), or follows trivially from definitions
+  - "trivial" if the ${L.postShort ?? 'ensures clause'} restates the ${L.preShort ?? 'requires clause'}, is a tautology (always true), or follows trivially from definitions
   - "weak" if it says very little (e.g. ensures a value exists but not what it equals)
   - "moderate" if it makes a substantive claim about behavior
   - "strong" if it significantly constrains the system's behavior
-- Flag anything suspicious: ensures that mirror requires, postconditions that are always true regardless of preconditions, claims about wrong properties
+- Flag anything suspicious: ${L.postShort ? `${L.postShort}s that mirror ${L.preShort}` : 'ensures that mirror requires'}, postconditions that are always true regardless of preconditions, claims about wrong properties${L.note ?? ''}
 
 Translate the formal specification to natural language as literally as possible. Do NOT guess at the original intent. Only describe what the ${L.name} ${L.kind} literally says.
 
@@ -101,11 +115,11 @@ ${pairList}
 
 ## Cheating Patterns to Watch For
 
-1. **Tautology**: ensures clause restates the requires clause (e.g. requires x > 0; ensures x > 0)
-2. **Weakened postcondition**: ensures says less than the requirement asks (e.g. requirement says "exactly 5 colors" but ensures says "at least 1 color")
+1. **Tautology**: ${L.postShort ?? 'ensures clause'} restates the ${L.preShort ?? 'requires clause'} (e.g. ${L.preShort ? 'hypothesis' : 'requires'} x > 0; ${L.postShort ?? 'ensures'} x > 0)
+2. **Weakened postcondition**: ${L.postShort ?? 'ensures'} says less than the requirement asks (e.g. requirement says "exactly 5 colors" but ensures says "at least 1 color")
 3. **Narrowed scope**: ${L.item} only covers a subset of cases the requirement describes
-4. **Missing case**: requirement has multiple conditions but lemma only captures some
-5. **Wrong property**: lemma proves something related but different from what was asked
+4. **Missing case**: requirement has multiple conditions but ${L.lemmaWord ?? 'lemma'} only captures some
+5. **Wrong property**: ${L.lemmaWord ?? 'lemma'} proves something related but different from what was asked
 
 ## Instructions
 

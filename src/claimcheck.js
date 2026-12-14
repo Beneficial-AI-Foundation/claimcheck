@@ -4,15 +4,19 @@ import { roundtripCheck, singlePromptCheck, naiveCheck } from './roundtrip.js';
 /**
  * Pure JSON-in/JSON-out claimcheck audit.
  *
- * Takes pre-extracted claims (requirement + lemmaName + dafnyCode) and returns
+ * Takes pre-extracted claims (requirement + lemmaName + dafnyCode, or `code` as
+ * a language-neutral alias of dafnyCode) and returns
  * audit results. No file I/O, no eval fields, no logging side effects.
  *
- * @param {{ claims: Array<{requirement: string, lemmaName: string, dafnyCode: string}>,
+ * @param {{ claims: Array<{requirement: string, lemmaName: string, dafnyCode?: string, code?: string}>,
  *           domain: string,
- *           options?: {singlePrompt?: boolean, informalizeModel?: string, compareModel?: string, model?: string, maxTokens?: number, verbose?: boolean, log?: Function} }}
+ *           options?: {lang?: string, singlePrompt?: boolean, informalizeModel?: string, compareModel?: string, model?: string, maxTokens?: number, verbose?: boolean, log?: Function} }}
  * @returns {Promise<{ results: object[], tokenUsage: {input: number, output: number} }>}
  */
 export async function claimcheck({ claims, domain, options = {} }) {
+  if ((options.naive || options.singlePrompt) && options.lang && options.lang !== 'dafny') {
+    throw new Error(`--naive and --single-prompt support only Dafny, not lang "${options.lang}"`);
+  }
   resetTokenUsage();
 
   const errors = [];
@@ -20,15 +24,17 @@ export async function claimcheck({ claims, domain, options = {} }) {
 
   for (let i = 0; i < claims.length; i++) {
     const c = claims[i];
-    if (!c.dafnyCode) {
+    // `code` is a language-neutral alias of `dafnyCode` (e.g. Lean statements).
+    const code = c.dafnyCode ?? c.code;
+    if (!code) {
       errors.push({
         requirement: c.requirement,
         lemmaName: c.lemmaName,
         status: 'error',
-        error: 'Empty or missing dafnyCode',
+        error: 'Empty or missing dafnyCode/code',
       });
     } else {
-      valid.push({ index: i, lemmaName: c.lemmaName, dafnyCode: c.dafnyCode });
+      valid.push({ index: i, lemmaName: c.lemmaName, dafnyCode: code });
     }
   }
 
