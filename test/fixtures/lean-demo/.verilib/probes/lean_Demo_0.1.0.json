@@ -1,0 +1,458 @@
+{
+ "tool": {
+  "version": "0.25.0",
+  "name": "probe-lean",
+  "command": "extract"
+ },
+ "timestamp": "2026-12-12T00:00:00Z",
+ "source": {
+  "repo": "",
+  "package-version": "0.1.0",
+  "package": "Demo",
+  "language": "lean",
+  "commit": ""
+ },
+ "schema-version": "3.0",
+ "schema": "probe-lean/extract",
+ "data": {
+  "probe:Demo.Counter": {
+   "kind": "structure",
+   "code-path": "Demo/Basic.lean",
+   "code-module": "Demo.Basic",
+   "code-text": {
+    "lines-start": 4,
+    "lines-end": 8
+   },
+   "type-dependencies": [],
+   "term-dependencies": [],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "Counter"
+  },
+  "probe:Demo.Counter.val": {
+   "kind": "projection",
+   "code-path": "Demo/Basic.lean",
+   "code-module": "Demo.Basic",
+   "code-text": {
+    "lines-start": 6,
+    "lines-end": 6
+   },
+   "type-dependencies": [
+    "probe:Demo.Counter"
+   ],
+   "term-dependencies": [
+    "probe:Demo.Counter"
+   ],
+   "is-lean-generated": true,
+   "is-aeneas-generated": false,
+   "display-name": "val"
+  },
+  "probe:Demo.Counter.cap": {
+   "kind": "projection",
+   "code-path": "Demo/Basic.lean",
+   "code-module": "Demo.Basic",
+   "code-text": {
+    "lines-start": 7,
+    "lines-end": 7
+   },
+   "type-dependencies": [
+    "probe:Demo.Counter"
+   ],
+   "term-dependencies": [
+    "probe:Demo.Counter"
+   ],
+   "is-lean-generated": true,
+   "is-aeneas-generated": false,
+   "display-name": "cap"
+  },
+  "probe:Demo.instReprCounter": {
+   "kind": "instance",
+   "code-path": "Demo/Basic.lean",
+   "code-module": "Demo.Basic",
+   "code-text": {
+    "lines-start": 8,
+    "lines-end": 8
+   },
+   "type-dependencies": [
+    "probe:Demo.Counter"
+   ],
+   "term-dependencies": [
+    "probe:Demo.Counter"
+   ],
+   "is-lean-generated": true,
+   "is-aeneas-generated": false,
+   "display-name": "instReprCounter"
+  },
+  "probe:Demo.Counter.ok": {
+   "kind": "def",
+   "code-path": "Demo/Basic.lean",
+   "code-module": "Demo.Basic",
+   "code-text": {
+    "lines-start": 11,
+    "lines-end": 11
+   },
+   "type-dependencies": [
+    "probe:Demo.Counter"
+   ],
+   "term-dependencies": [
+    "probe:Demo.Counter.val",
+    "probe:Demo.Counter.cap"
+   ],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "ok"
+  },
+  "probe:Demo.Counter.step": {
+   "kind": "def",
+   "code-path": "Demo/Basic.lean",
+   "code-module": "Demo.Basic",
+   "code-text": {
+    "lines-start": 13,
+    "lines-end": 14
+   },
+   "type-dependencies": [
+    "probe:Demo.Counter"
+   ],
+   "term-dependencies": [
+    "probe:Demo.Counter",
+    "probe:Demo.Counter.val",
+    "probe:Demo.Counter.cap"
+   ],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "step"
+  },
+  "probe:Demo.deep3": {
+   "kind": "def",
+   "code-path": "Demo/Basic.lean",
+   "code-module": "Demo.Basic",
+   "code-text": {
+    "lines-start": 16,
+    "lines-end": 16
+   },
+   "type-dependencies": [],
+   "term-dependencies": [],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "deep3"
+  },
+  "probe:Demo.deep2": {
+   "kind": "def",
+   "code-path": "Demo/Basic.lean",
+   "code-module": "Demo.Basic",
+   "code-text": {
+    "lines-start": 17,
+    "lines-end": 18
+   },
+   "type-dependencies": [],
+   "term-dependencies": [
+    "probe:Demo.deep3"
+   ],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "deep2"
+  },
+  "probe:Demo.deep1": {
+   "kind": "def",
+   "code-path": "Demo/Basic.lean",
+   "code-module": "Demo.Basic",
+   "code-text": {
+    "lines-start": 19,
+    "lines-end": 19
+   },
+   "type-dependencies": [],
+   "term-dependencies": [
+    "probe:Demo.deep2"
+   ],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "deep1"
+  },
+  "probe:Demo.countdown": {
+   "kind": "def",
+   "code-path": "Demo/Basic.lean",
+   "code-module": "Demo.Basic",
+   "code-text": {
+    "lines-start": 21,
+    "lines-end": 26
+   },
+   "type-dependencies": [],
+   "term-dependencies": [
+    "probe:Demo.countdown"
+   ],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "countdown"
+  },
+  "probe:Demo.helper_lemma": {
+   "kind": "theorem",
+   "code-path": "Demo/Basic.lean",
+   "code-module": "Demo.Basic",
+   "code-text": {
+    "lines-start": 28,
+    "lines-end": 28
+   },
+   "type-dependencies": [
+    "probe:Demo.deep3"
+   ],
+   "term-dependencies": [],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "helper_lemma"
+  },
+  "probe:Demo.viaHelper": {
+   "kind": "def",
+   "code-path": "Demo/Basic.lean",
+   "code-module": "Demo.Basic",
+   "code-text": {
+    "lines-start": 30,
+    "lines-end": 30
+   },
+   "type-dependencies": [],
+   "term-dependencies": [
+    "probe:Demo.deep3",
+    "probe:Demo.helper_lemma"
+   ],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "viaHelper"
+  },
+  "probe:Demo.step_ok": {
+   "kind": "theorem",
+   "code-path": "Demo/Spec.lean",
+   "code-module": "Demo.Spec",
+   "code-text": {
+    "lines-start": 5,
+    "lines-end": 8
+   },
+   "type-dependencies": [
+    "probe:Demo.Counter",
+    "probe:Demo.Counter.ok",
+    "probe:Demo.Counter.step"
+   ],
+   "term-dependencies": [
+    "probe:Demo.Counter.ok",
+    "probe:Demo.Counter.step"
+   ],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "step_ok"
+  },
+  "probe:Demo.deep_spec": {
+   "kind": "theorem",
+   "code-path": "Demo/Spec.lean",
+   "code-module": "Demo.Spec",
+   "code-text": {
+    "lines-start": 10,
+    "lines-end": 11
+   },
+   "type-dependencies": [
+    "probe:Demo.deep1"
+   ],
+   "term-dependencies": [
+    "probe:Demo.deep1",
+    "probe:Demo.deep2",
+    "probe:Demo.deep3"
+   ],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "deep_spec"
+  },
+  "probe:Demo.str_spec": {
+   "kind": "theorem",
+   "code-path": "Demo/Spec.lean",
+   "code-module": "Demo.Spec",
+   "code-text": {
+    "lines-start": 13,
+    "lines-end": 14
+   },
+   "type-dependencies": [],
+   "term-dependencies": [],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "str_spec"
+  },
+  "probe:Demo.countdown_zero": {
+   "kind": "theorem",
+   "code-path": "Demo/Spec.lean",
+   "code-module": "Demo.Spec",
+   "code-text": {
+    "lines-start": 16,
+    "lines-end": 17
+   },
+   "type-dependencies": [
+    "probe:Demo.countdown"
+   ],
+   "term-dependencies": [],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "countdown_zero"
+  },
+  "probe:Demo.uses_helper": {
+   "kind": "theorem",
+   "code-path": "Demo/Spec.lean",
+   "code-module": "Demo.Spec",
+   "code-text": {
+    "lines-start": 19,
+    "lines-end": 21
+   },
+   "type-dependencies": [
+    "probe:Demo.viaHelper"
+   ],
+   "term-dependencies": [
+    "probe:Demo.viaHelper"
+   ],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "uses_helper"
+  },
+  "probe:Demo.A.same": {
+   "kind": "theorem",
+   "code-path": "Demo/Spec.lean",
+   "code-module": "Demo.Spec",
+   "code-text": {
+    "lines-start": 23,
+    "lines-end": 23
+   },
+   "type-dependencies": [],
+   "term-dependencies": [],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "same"
+  },
+  "probe:Demo.B.same": {
+   "kind": "theorem",
+   "code-path": "Demo/Spec.lean",
+   "code-module": "Demo.Spec",
+   "code-text": {
+    "lines-start": 25,
+    "lines-end": 25
+   },
+   "type-dependencies": [],
+   "term-dependencies": [],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "same"
+  },
+  "probe:_private.Demo.Spec.0.Demo.priv_spec": {
+   "kind": "theorem",
+   "code-path": "Demo/Spec.lean",
+   "code-module": "Demo.Spec",
+   "code-text": {
+    "lines-start": 27,
+    "lines-end": 29
+   },
+   "type-dependencies": [
+    "probe:Demo.Counter",
+    "probe:Demo.Counter.step",
+    "probe:Demo.Counter.cap"
+   ],
+   "term-dependencies": [],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "priv_spec"
+  },
+  "probe:Demo.pos_ne_zero": {
+   "kind": "theorem",
+   "code-path": "Demo/Section.lean",
+   "code-module": "Demo.Section",
+   "code-text": {
+    "lines-start": 8,
+    "lines-end": 10
+   },
+   "type-dependencies": [],
+   "term-dependencies": [],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "pos_ne_zero"
+  },
+  "probe:Demo.double": {
+   "kind": "def",
+   "code-path": "Demo/Section.lean",
+   "code-module": "Demo.Section",
+   "code-text": {
+    "lines-start": 12,
+    "lines-end": 12
+   },
+   "type-dependencies": [],
+   "term-dependencies": [],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "double"
+  },
+  "probe:Demo.double_eq": {
+   "kind": "theorem",
+   "code-path": "Demo/Section.lean",
+   "code-module": "Demo.Section",
+   "code-text": {
+    "lines-start": 15,
+    "lines-end": 15
+   },
+   "type-dependencies": [
+    "probe:Demo.double"
+   ],
+   "term-dependencies": [],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "double_eq"
+  },
+  "probe:Demo.outside": {
+   "kind": "theorem",
+   "code-path": "Demo/Section.lean",
+   "code-module": "Demo.Section",
+   "code-text": {
+    "lines-start": 18,
+    "lines-end": 18
+   },
+   "type-dependencies": [],
+   "term-dependencies": [],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "outside"
+  },
+  "probe:Demo.docd": {
+   "kind": "theorem",
+   "code-path": "Demo/Section.lean",
+   "code-module": "Demo.Section",
+   "code-text": {
+    "lines-start": 20,
+    "lines-end": 21
+   },
+   "type-dependencies": [],
+   "term-dependencies": [],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "docd"
+  },
+  "probe:Demo.undocd": {
+   "kind": "theorem",
+   "code-path": "Demo/Section.lean",
+   "code-module": "Demo.Section",
+   "code-text": {
+    "lines-start": 23,
+    "lines-end": 23
+   },
+   "type-dependencies": [],
+   "term-dependencies": [],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "undocd"
+  },
+  "probe:Demo.uses_double": {
+   "kind": "theorem",
+   "code-path": "Demo/Section.lean",
+   "code-module": "Demo.Section",
+   "code-text": {
+    "lines-start": 25,
+    "lines-end": 25
+   },
+   "type-dependencies": [
+    "probe:Demo.double"
+   ],
+   "term-dependencies": [],
+   "is-lean-generated": false,
+   "is-aeneas-generated": false,
+   "display-name": "uses_double"
+  }
+ }
+}

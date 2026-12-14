@@ -8,8 +8,10 @@ import { spawn } from 'node:child_process';
  * @returns {Promise<object>} parsed structured_output from the JSON envelope
  */
 function spawnClaude(prompt, opts = {}) {
+  // The prompt goes in on stdin, not argv: Lean statements with their context
+  // definitions easily exceed the per-argument limit (~128 KB on Linux).
   const args = [
-    '-p', prompt,
+    '-p',
     '--output-format', 'json',
     '--max-turns', '3',
   ];
@@ -22,9 +24,11 @@ function spawnClaude(prompt, opts = {}) {
     const env = { ...process.env };
     delete env.CLAUDECODE;
     const proc = spawn('claude', args, {
-      stdio: ['ignore', 'pipe', 'pipe'],
+      stdio: ['pipe', 'pipe', 'pipe'],
       env,
     });
+    proc.stdin.on('error', () => {}); // reported via 'close'/'error' below
+    proc.stdin.end(prompt);
 
     let stdout = '';
     let stderr = '';

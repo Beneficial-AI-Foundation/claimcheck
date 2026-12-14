@@ -1,0 +1,4 @@
+[
+  {"theorem": "Demo.step_ok", "requirement": "Stepping a valid counter keeps its value at most its cap."},
+  {"theorem": "priv_spec", "requirement": "Stepping never changes the cap."}
+]

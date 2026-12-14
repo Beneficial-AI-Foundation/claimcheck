@@ -6,9 +6,11 @@ import { audit } from './audit.js';
 import { claimcheck } from './claimcheck.js';
 import { renderReport, renderJson } from './report.js';
 import { configureVertex, configureBedrock } from './api.js';
+import { leanMain } from './lean/cli.js';
 
 function printUsage() {
   console.error(`Usage: claimcheck [options]
+       claimcheck lean --help       Lean theorems with probe-lean context
 
 Options:
   -m, --mapping <path>         Mapping file (JSON: [{requirement, lemmaName}, ...])
@@ -31,12 +33,21 @@ Options:
   --vertex-region <region>     Vertex AI region (default: global, or GOOGLE_CLOUD_REGION env var)
   --bedrock                    Use AWS Bedrock instead of the Anthropic API (or USE_BEDROCK env var)
   --bedrock-region <region>    AWS region for Bedrock (default: us-east-1, or AWS_REGION env var)
-  --stdin                      Read JSON from stdin (pure claimcheck, no file extraction)
+  --stdin                      Read JSON from stdin (pure claimcheck, no file extraction);
+                               each claim's code may be given as dafnyCode or code
+  --lang <preset>              Prompt wording: dafny (default), lean, or lemma<suffix>
   -v, --verbose                Verbose API logging
   -h, --help                   Show this help`);
 }
 
 export async function main(argv) {
+  // `claimcheck lean ...`: Lean theorems with probe-lean context (src/lean/cli.js).
+  if (argv[0] === 'lean') {
+    const code = await leanMain(argv.slice(1));
+    process.exitCode = code;
+    return code;
+  }
+
   const { values } = parseArgs({
     args: argv.filter((a) => a !== ''),
     options: {
